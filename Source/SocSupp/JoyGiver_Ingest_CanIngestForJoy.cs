@@ -5,7 +5,7 @@ using Verse;
 namespace SocSupp;
 
 [HarmonyPatch(typeof(JoyGiver_Ingest), "CanIngestForJoy")]
-public class JoyGiver_Ingest_CanIngestForJoy
+public static class JoyGiver_Ingest_CanIngestForJoy
 {
     [HarmonyPriority(0)]
     public static void Postfix(ref bool __result, Thing t)

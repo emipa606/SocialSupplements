@@ -4,7 +4,7 @@ using Verse;
 
 namespace SSVapes;
 
-public class SSVapeUtility
+public static class SSVapeUtility
 {
     public static void DoSSVape(Pawn p, Thing t)
     {
@@ -103,7 +103,7 @@ public class SSVapeUtility
         if (joyNeed)
         {
             var Chem = DefDatabase<JoyKindDef>.GetNamed("Chemical", false);
-            var needs2 = p.needs;
+            var needs2 = p?.needs;
             needs2?.joy.GainJoy(0.85f, Chem);
         }
 

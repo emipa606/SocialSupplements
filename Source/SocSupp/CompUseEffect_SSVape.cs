@@ -8,9 +8,9 @@ public class CompUseEffect_SSVape : CompUseEffect
     public override void DoEffect(Pawn usedBy)
     {
         base.DoEffect(usedBy);
-        if (parent.def == SSVapeDefOf.ThingDefOf.SSVaperRegular ||
-            parent.def == SSVapeDefOf.ThingDefOf.SSVaperFruity ||
-            parent.def == SSVapeDefOf.ThingDefOf.SSVaperMenthol)
+        if (parent.def == SSVapeDefOf.SSVaperRegular ||
+            parent.def == SSVapeDefOf.SSVaperFruity ||
+            parent.def == SSVapeDefOf.SSVaperMenthol)
         {
             SSVapeUtility.DoSSVape(usedBy, parent);
         }
@@ -18,9 +18,9 @@ public class CompUseEffect_SSVape : CompUseEffect
 
     public override AcceptanceReport CanBeUsedBy(Pawn p)
     {
-        if (parent.def != SSVapeDefOf.ThingDefOf.SSVaperRegular &&
-            parent.def != SSVapeDefOf.ThingDefOf.SSVaperMenthol &&
-            parent.def != SSVapeDefOf.ThingDefOf.SSVaperFruity && parent.def != SSVapeDefOf.ThingDefOf.SSVaperEmpty)
+        if (parent.def != SSVapeDefOf.SSVaperRegular &&
+            parent.def != SSVapeDefOf.SSVaperMenthol &&
+            parent.def != SSVapeDefOf.SSVaperFruity && parent.def != SSVapeDefOf.SSVaperEmpty)
         {
             return true;
         }

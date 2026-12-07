@@ -1,44 +1,92 @@
-# GitHub Copilot Instruction File for "Social Supplements (Continued)"
+# GitHub Copilot Instructions for Social Supplements (Continued) Mod
 
 ## Mod Overview and Purpose
 
-The "Social Supplements (Continued)" mod is an optional expansion to the "Medical Supplements" mod for RimWorld. It introduces additional social items and drugs that can be used within the game, enhancing the social simulation aspect of the gameplay. This mod requires the "Medical Supplements" mod to function correctly and aims to provide a balanced addition to the base game.
+The Social Supplements (Continued) mod is an update to pelador's original Social Supplements mod. It adds social items and mood-altering effects for use in the RimWorld game. This mod is dependent on the Medical Supplements mod to function correctly.
 
 ## Key Features and Systems
 
-- **Social Items:** Introduces new drugs that can affect mood, designed to integrate with RimWorld's vanilla theme while allowing for customization and refinement.
-- **Research Projects:** Includes new research projects to unlock these social supplements and bulk recipes, allowing a more efficient production of drugs like Pekoe tea, flake, yayo, go-juice, wake-up, and smokeleaf joints.
-- **Compatibility:** The mod is save-game compatible, although users need to reassign new drug policies when implemented partway through a game.
-- **Bulk Recipes:** Adds bulk recipes for vanilla drugs to streamline production.
-- **Optional Mod:** Can work alongside other mods like Apothecary, RimCuisine, Seeds Please, and Smokeleaf Industry, among others.
+### Social Items
+- New social items are introduced, which can be used by colonists to alter their mood and behavior.
+- These items include various types of "hot" foods and beverages, such as Cayenne pepper powder, spicy meals, and vaping products.
+
+### Mood Alteration
+- The mod includes mood alterations associated with the new social items.
+- These mood alterations are designed to fit within the vanilla theme of RimWorld while still allowing for refinement.
+
+### Research Projects and Bulk Recipes
+- Research projects are provided for the new social items.
+- Bulk recipes for vanilla drugs such as Pekoe tea, flake, yayo, go-juice, wake-up, and smokeleaf joints have been added.
+
+### Mod Options
+- The mod includes an option to vary the base research costs by a percentage level.
 
 ## Coding Patterns and Conventions
 
-- **C# Classes and Methods:** The mod is written in C# targeting .NET Framework version 4.7.2 and 4.8. Key classes include drug-related components and patching functionality.
-    - Example Classes: `CanIngestForJoy_PostPatch`, `CompProperties_SSVapeUses`, `Gizmo_VapeStatus`
-    - Use PascalCase for class names and methods.
-- **Internal Logic:** Utilize utility classes like `SSVapeUtility` to encapsulate specific logics such as vaping effects.
+### C# Files
+- The mod uses Harmony patches to modify vanilla RimWorld behavior.
+- The C# files are organized into several classes, each responsible for a specific aspect of the mod's functionality.
+- Key classes include:
+  - `CompProperties_SSVapeUses`: Contains properties for vaping items.
+  - `HarmonySetup`: Sets up Harmony patches.
+  - `JoyGiver_Ingest_CanIngestForJoy`: Modifies the joy-giving behavior of ingestible items.
+  - `CompUseEffect_SSVape`: Handles the effects of using vaping items.
+  - `SSHediffEffecter`: Manages hediff effects for social items.
+
+### XML Files
+- The mod's XML files define the new social items, research projects, and recipes.
+- These XML files are organized into several categories, including food and drink, chilli-based items, and drugs.
+- Key XML files include:
+  - `Defs_Chilli.xml`: Defines chilli-based items and recipes.
+  - `Defs_PowderedMilk.xml`: Defines powdered milk and related recipes.
+  - `Defs_SSDrugs_Base.xml`: Defines the base category for social drugs.
+  - `Defs_PowerBar.xml`: Defines items and recipes related to power bars.
 
 ## XML Integration
 
-- **XML Files:** Integration of XML files is crucial for defining new drugs, recipes, and research projects. Ensure XML definitions are consistent with existing RimWorld mod structures.
-- **Naming Conventions:** Use descriptive names for XML def names to maintain readability and compatibility.
+- XML files are used to define new items, recipes, and research projects.
+- Each XML file contains several `<Def>` elements, each representing a different aspect of the mod's functionality.
+- For example, `Defs_Chilli.xml` includes `<harvestedThingDef>`, `<hediffDef>`, `<RecipeDef>`, and `<ThingDef>` elements.
 
 ## Harmony Patching
 
-- **Harmony Setup:** Utilize the `HarmonySetup` class to apply Harmony patches, enabling modifications to core game behavior without directly altering the game's source code.
-- **Postfix Methods:** Use postfix methods to extend or alter existing game functionalities regarding drug ingestion and mood effects.
+- Harmony patches are used to modify vanilla RimWorld behavior.
+- The `HarmonySetup.cs` file sets up the Harmony patches.
+- Each patch is defined as a method in a class, and the method is annotated with `[HarmonyPatch]` attributes.
+- For example, the `JoyGiver_Ingest_CanIngestForJoy` class includes a `Postfix` method that modifies the joy-giving behavior of ingestible items.
 
 ## Suggestions for Copilot
 
-- **Code Suggestions:** Encourage Copilot to assist with routine coding tasks such as implementing interface methods, class constructors, and repetitive logic structures.
-- **XML Code Completion:** Suggest XML snippets for new drug definitions and tagging conventions.
-- **Harmony Patching:** Ideal for suggesting patching logic, using `HarmonyPrefix`, `HarmonyPostfix`, or `HarmonyTranspiler`.
+### General Tips
+- When working with XML files, ensure that each `<Def>` element has the correct attributes and values.
+- When working with Harmony patches, ensure that the patch methods are correctly annotated and that the vanilla behavior is being modified as intended.
 
-## Resources and References
+### Specific Examples
+- To add a new social item, create a new XML file with the appropriate `<Def>` elements and define the item's properties.
+- To modify the behavior of a vanilla item, create a new Harmony patch in the `HarmonySetup.cs` file and annotate the patch method with the appropriate attributes.
 
-- **Documentation:** Consult the PDF document "Social Supplements Notes" for a detailed understanding of all features and systems offered by the mod.
-- **Community Contributions:** Acknowledge contributions such as artwork by Oskar Potocki and translations, utilizing the provided (CC BY-NC-SA 4.0 license).
-- **Compatibility Guides:** Follow provided guidelines for ensuring mod compatibility with other popular mods like VGP Vegetable Garden and others.
+By following these guidelines, you should be able to effectively use GitHub Copilot to develop and maintain the Social Supplements (Continued) mod for RimWorld.
 
-By following these guidelines and suggestions, contributors and GitHub Copilot can effectively enhance and maintain the Social Supplements mod, ensuring a smooth user experience and consistent functionality.
+## Project Solution Guidelines
+- Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
+- Use these in-solution XML files as the primary files for reference and modification.
+- The `.github/copilot-instructions.md` file is included in the solution under the `.github` solution folder, so it should be read/modified from within the solution instead of using paths outside the solution. Update this file once only, as it and the parent-path solution reference point to the same file in this workspace.
+- When making functional changes in this mod, ensure the documented features stay in sync with implementation; use the in-solution `.github` copy as the primary file.
+- In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
+- For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
+
+
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
+## Hard rules (must follow)
+- Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
+- Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+

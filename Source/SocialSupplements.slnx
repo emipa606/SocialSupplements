@@ -7,4 +7,60 @@
   </Configurations>
   <Project Path="SocSupp/SocSupp.csproj" />
   <Project Path="SSOptions/SSOptions.csproj" />
+  <Folder Name="/XML/1.7/Defs/FoodAndDrink/">
+    <File Path="../1.7/Defs/FoodAndDrink/Defs_Animal_Treats.xml" />
+    <File Path="../1.7/Defs/FoodAndDrink/Defs_Blitz.xml" />
+    <File Path="../1.7/Defs/FoodAndDrink/Defs_Glucose.xml" />
+    <File Path="../1.7/Defs/FoodAndDrink/Defs_MushSoup.xml" />
+    <File Path="../1.7/Defs/FoodAndDrink/Defs_PowderedMilk.xml" />
+    <File Path="../1.7/Defs/FoodAndDrink/Defs_PowerBar.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Mint/">
+    <File Path="../1.7/Defs/Mint/Defs_Mint.xml" />
+    <File Path="../1.7/Defs/Mint/Defs_Mouthwash.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Perfumery/">
+    <File Path="../1.7/Defs/Perfumery/Defs_PolyFlower.xml" />
+    <File Path="../1.7/Defs/Perfumery/Defs_Scenters.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ResearchDefs/">
+    <File Path="../1.7/Defs/ResearchDefs/ResearchProjects_SS.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/">
+    <File Path="../1.7/Defs/Defs_SSDrugs_Base.xml" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/SSLanguage.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Vaping/">
+    <File Path="../1.7/Defs/Vaping/Defs_Vapers.xml" />
+    <File Path="../1.7/Defs/Vaping/Defs_Vapes.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Food_Drop/">
+    <File Path="../1.7/Defs/Food_Drop/Defs_FoodSupplyFlare.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/WildPlant/">
+    <File Path="../1.7/Defs/WildPlant/Defs_SSWildPlants.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Patches/">
+    <File Path="../1.7/Patches/Patch_FRMT.xml" />
+    <File Path="../1.7/Patches/Patch_SI_SIR.xml" />
+    <File Path="../1.7/Patches/Patches_AY.xml" />
+    <File Path="../1.7/Patches/Patches_RC2SS.xml" />
+    <File Path="../1.7/Patches/Patches_RimFridge.xml" />
+    <File Path="../1.7/Patches/Patches_Seeds_Please_Spicy.xml" />
+    <File Path="../1.7/Patches/Patches_Seeds_Please.xml" />
+    <File Path="../1.7/Patches/Patches_SS_Supply_Drop.xml" />
+    <File Path="../1.7/Patches/Patches_SSMS.xml" />
+    <File Path="../1.7/Patches/Patches_VCESS.xml" />
+    <File Path="../1.7/Patches/Patches_VGPSS.xml" />
+    <File Path="../1.7/Patches/Patches_VPESS.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Chilli/">
+    <File Path="../1.7/Defs/Chilli/Defs_Chilli.xml" />
+    <File Path="../1.7/Defs/Chilli/Defs_MealsSpicy.xml" />
+  </Folder>
 </Solution>
